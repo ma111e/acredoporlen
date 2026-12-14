@@ -1,0 +1,26 @@
+# Outils locaux
+.shine/
+.shine-notes/
+.claude/
+.agents/
+.codex/
+.aws/
+.vscode/
+.idea/
+
+# Documents internes (plans, revues)
+docs/
+
+# Sources des données (voir README) et sorties de build
+*.tsv
+data/
+_site/
+node_modules/
+__pycache__/
+
+# Divers
+.env*
+.DS_Store
+*.orig
+*.rej
+*.swp

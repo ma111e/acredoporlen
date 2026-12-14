@@ -1,0 +1,9 @@
+{
+  "name": "acredoporlen",
+  "private": true,
+  "description": "Acredoporlen, Assistant Créatif Douteux Pour Raccourcir Les Noms",
+  "license": "MIT",
+  "scripts": {
+    "serve": "python3 serve.py 8765"
+  }
+}

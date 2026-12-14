@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title data-t="pageTitle">Acredoporlen, Assistant Créatif Douteux Pour Raccourcir Les Noms</title>
+  <meta name="description" content="Explorez et trouvez des acronymes douteux." data-t-content="description">
+  <meta name="theme-color" content="#f8f7f4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Acredoporlen">
+  <meta property="og:title" content="Acredoporlen, Assistant Créatif Douteux Pour Raccourcir Les Noms">
+  <meta property="og:description" content="Explorez et trouvez des acronymes douteux.">
+  <meta property="og:image" content="og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="acredoporlen. Assistant Créatif Douteux Pour Raccourcir Les Noms">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/geist-400-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="lang/fr.js"></script>
+  <script src="lang/en.js"></script>
+  <script src="i18n.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M3 7h3c4 0 6 10 10 10h5m-4-4 4 4-4 4M3 17h3c1.4 0 2.5-1.3 3.5-3m4-4c.8-1.7 1.8-3 3.5-3h4m-4-4 4 4-4 4"/></symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5m-5-5h10a5 5 0 0 1 0 10h-2"/></symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="icon-open" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v5h-5M20 12a8 8 0 0 1-14 5.3M4 20v-5h5"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M9 5.2 9.8 2h4.4l.8 3.2 1.1.7 3.2-.9 2.2 3.8-2.4 2.3v1.8l2.4 2.3-2.2 3.8-3.2-.9-1.1.7-.8 3.2H9.8L9 18.8l-1.1-.7-3.2.9-2.2-3.8 2.4-2.3v-1.8L2.5 8.8 4.7 5l3.2.9z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="identity">
+        <a class="brand" href="#section-composer" aria-label="Acredoporlen, composition" data-t-label="brand">
+          <span class="wordmark" aria-hidden="true">acredoporlen<span></span></span>
+          <span class="brand-expansion" lang="fr" aria-hidden="true"><b>A</b>ssistant <b>Cré</b>atif <b>Do</b>uteux <b>Po</b>ur <b>R</b>accourcir <b>Le</b>s <b>N</b>oms</span>
+        </a>
+        <h1 data-t="siteTitle" class="site-title visually-hidden" id="title">Assistant Créatif Douteux Pour Raccourcir Les Noms</h1>
+      </div>
+      <div class="name-field" id="name-field">
+        <textarea id="name" rows="1" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="Utiliser des espaces pour créer des sous-groupes (e.g. pa c s)" aria-label="Lettres de départ" aria-describedby="name-hint" data-t-label="letters" data-t-placeholder="lettersHint"></textarea>
+        <p data-t="lettersHint" class="name-hint" id="name-hint" aria-live="polite">Utiliser des espaces pour créer des sous-groupes (e.g. pa c s)</p>
+      </div>
+      <div class="name-field sons-field" id="sons-field" hidden>
+        <textarea id="sons-q" rows="1" enterkeyhint="done" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Sonne comme" aria-describedby="sons-ipa" data-t-label="soundsLike"></textarea>
+        <p class="name-hint" id="sons-ipa" aria-live="polite"></p>
+      </div>
+      <div class="name-field abr-field" id="abr-field" hidden>
+        <textarea id="abr-q" rows="1" enterkeyhint="done" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Nom complet (e.g. pacte civil de solidarité)" aria-label="Nom complet" aria-describedby="abr-hint" data-t-label="fullName" data-t-placeholder="fullNameExample"></textarea>
+        <p class="name-hint" id="abr-hint" aria-live="polite"></p>
+      </div>
+      <nav class="navigation views" aria-label="Vues" data-t-label="views">
+        <a data-t="compose" href="#section-composer" data-view="composer" aria-current="page">Compose</a>
+        <a data-t="sounds" href="#section-sons" data-view="sons">Sonorités</a>
+        <a data-t="shorten" href="#section-abreger" data-view="abreger">Abrège</a>
+      </nav>
+      <button class="btn collection-open" id="fav-open" type="button" aria-haspopup="dialog" aria-controls="collection"><svg class="icon" aria-hidden="true"><use href="#icon-bookmark"/></svg><span data-t="collection" class="collection-label">Collection</span><span class="count" id="fav-n"></span></button>
+      <button class="settings-toggle" id="settings-toggle" type="button" popovertarget="settings" aria-haspopup="dialog" aria-controls="settings" aria-expanded="false" aria-label="Réglages" title="Réglages" data-t-title="settings" data-t-label="settings"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg></button>
+      <div class="gap-menu settings" id="settings" popover role="dialog" aria-label="Réglages" data-t-label="settings">
+        <button data-t="darkTheme" class="settings-row theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" autofocus>Thème sombre<span class="switch-track" aria-hidden="true"></span></button>
+        <div class="settings-row settings-lang" id="settings-lang" role="group" aria-labelledby="lang-label">
+          <span data-t="language" id="lang-label">Langue</span>
+          <div class="lang-options">
+            <button class="btn small" type="button" data-lang="fr" lang="fr" aria-pressed="false" aria-label="Français" title="Français"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#fff" d="M0 0h24v16H0z"/><path fill="#000091" d="M0 0h8v16H0z"/><path fill="#e1000f" d="M16 0h8v16h-8z"/></svg></button>
+            <button class="btn small" type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English" title="English"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#fff" d="M0 0h24v16H0z"/><path fill="#b31942" d="M0 0h24v1.23H0zM0 2.46h24v1.23H0zM0 4.92h24v1.23H0zM0 7.38h24v1.23H0zM0 9.85h24v1.23H0zM0 12.31h24v1.23H0zM0 14.77h24v1.23H0z"/><path fill="#0a3161" d="M0 0h9.7v8.62H0z"/><path fill="#fff" d="M1.1 1.1h.9v.9h-.9zM3.3 1.1h.9v.9h-.9zM5.5 1.1h.9v.9h-.9zM7.7 1.1h.9v.9h-.9zM2.2 3h.9v.9h-.9zM4.4 3h.9v.9h-.9zM6.6 3h.9v.9h-.9zM1.1 4.9h.9v.9h-.9zM3.3 4.9h.9v.9h-.9zM5.5 4.9h.9v.9h-.9zM7.7 4.9h.9v.9h-.9zM2.2 6.8h.9v.9h-.9zM4.4 6.8h.9v.9h-.9zM6.6 6.8h.9v.9h-.9z"/></svg></button>
+          </div>
+        </div>
+        <details class="settings-sources" id="settings-sources">
+          <summary data-t="sources" class="settings-row">Sources<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></summary>
+          <dl data-only="fr">
+            <dt>Mots&nbsp;:</dt>
+            <dd><a href="https://grammalecte.net/">lexique Grammalecte 7.7</a> (MPL 2.0)</dd>
+            <dt>Fréquences&nbsp;:</dt>
+            <dd><a href="https://www.lexique.org/">Lexique 3.83</a> (New, Pallier et al., CC BY-SA 4.0), d’après les films et les livres. Grammalecte pour les mots absents de Lexique.</dd>
+            <dt>Prononciation&nbsp;:</dt>
+            <dd>Lexique 3.83</dd>
+          </dl>
+          <dl data-only="en" hidden>
+            <dt>Words:</dt>
+            <dd><a href="https://en-word.net/">Open English WordNet 2025</a> (CC BY 4.0), derived from <a href="https://wordnet.princeton.edu/">Princeton WordNet</a></dd>
+            <dt>Frequencies:</dt>
+            <dd><a href="https://github.com/rspeer/wordfreq">wordfreq 3.1</a> (Robyn Speer, CC BY-SA 4.0), including <a href="https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus">SUBTLEX</a> (Brysbaert et al.), which is freely available</dd>
+            <dt>Pronunciation:</dt>
+            <dd><a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a> (BSD)</dd>
+          </dl>
+          <p data-t="storage" class="popover-hint">Les acronymes sauvegardés dans ce navigateur</p>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="workbench" id="bench-composer">
+    <section class="composer" id="section-composer" aria-label="Compose" tabindex="-1" data-t-label="compose">
+      <div class="payload-deck">
+        <div class="stick-box">
+          <div class="stick" id="stick" role="group" aria-label="Segments" data-t-label="segments"></div>
+        </div>
+
+        <div class="preview">
+          <div class="readout-key" aria-hidden="true" id="readout-key">
+            <p class="readout-name" id="readout-name"></p>
+            <div class="readout-index" id="readout-index"></div>
+          </div>
+          <div class="phrase-wrap">
+            <p class="phrase" id="phrase" aria-live="polite"></p>
+          </div>
+          <div class="actions">
+            <button class="btn preview-action" id="undo" type="button" title="Annuler" aria-label="Annuler" data-t-title="undo" data-t-label="undo"><svg class="icon" aria-hidden="true"><use href="#icon-undo"/></svg></button>
+            <button class="btn preview-action keep" id="keep" type="button" title="Sauvegarder" data-t-title="save"><svg class="icon" aria-hidden="true"><use href="#icon-bookmark"/></svg><span data-t="save">Sauvegarder</span></button>
+            <button class="btn preview-action" id="copy" type="button" title="Copier" aria-label="Copier" data-t-title="copy" data-t-label="copy"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+            <button data-t="shuffle" class="btn primary" id="shuffle" type="button" aria-keyshortcuts="Space" title="Mélanger (Espace)" data-t-title="shuffleKey"><svg class="icon" aria-hidden="true"><use href="#icon-shuffle"/></svg>Mélanger</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <button class="lexicon-bar" id="sheet-open" type="button" aria-controls="section-lexique" disabled>
+      <span data-t="lexicon" class="lexicon-bar-title">Lexique</span>
+      <span class="meta" id="barInfo"></span>
+      <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+    </button>
+
+    <section class="panel lexicon" id="section-lexique" aria-labelledby="lexicon-title" tabindex="-1">
+      <div class="panel-head lexicon-head">
+        <div class="specimen" aria-hidden="true">
+          <div class="specimen-grid" id="specimen"><span id="specimen-upper">M</span><span id="specimen-lower">m</span></div>
+        </div>
+        <div>
+          <h2 data-t="lexicon" id="lexicon-title">Lexique</h2>
+          <p class="meta" id="curInfo"></p>
+        </div>
+        <button class="ico sheet-close" id="sheet-close" type="button" title="Fermer" aria-label="Fermer le lexique" data-t-title="close" data-t-label="closeLexicon"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </div>
+      <div class="lexicon-body">
+        <div class="search-row">
+          <div class="search">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+            <input id="q" type="search" aria-label="Rechercher un mot" aria-describedby="search-hint" placeholder="Chercher un mot" autocomplete="off" data-t-label="searchLabel" data-t-placeholder="search">
+            <p data-t="searchHint" id="search-hint" hidden>Tapez votre mot, puis appuyez sur Entrée pour l’ajouter.</p>
+          </div>
+          <button class="btn" id="mix" type="button" aria-label="Mélanger la liste" title="Mélanger la liste" data-t-title="shuffleList" data-t-label="shuffleList"><svg class="icon" aria-hidden="true"><use href="#icon-shuffle"/></svg></button>
+        </div>
+        <button class="tools-toggle" id="tools-toggle" type="button" aria-controls="lexicon-toolbar" aria-expanded="true" aria-label="Commandes du lexique" data-t-label="lexiconControls"></button>
+        <div class="lexicon-toolbar" id="lexicon-toolbar" role="group" aria-label="Commandes du lexique" data-t-label="lexiconControls">
+          <div class="lt-view">
+            <button class="btn small" id="pageN" type="button" aria-haspopup="dialog" aria-controls="lexicon-popover" aria-expanded="false" title="Nombre de mots affichés" data-t-title="wordsShown"><span></span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          </div>
+          <div class="lexicon-group" role="group" aria-labelledby="freq-label">
+            <span data-t="wordFrequency" class="lt-label" id="freq-label">Fréquence des mots</span>
+            <div class="freq-range" id="freq-range">
+              <span data-t="from" class="freq-end" aria-hidden="true">De</span>
+              <button class="btn small" type="button" data-freq="0" aria-haspopup="dialog" aria-controls="lexicon-popover" aria-expanded="false"><span></span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+              <span data-t="to" class="freq-end" aria-hidden="true">À</span>
+              <button class="btn small" type="button" data-freq="1" aria-haspopup="dialog" aria-controls="lexicon-popover" aria-expanded="false"><span></span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="letter-tools" id="letter-tools" role="group" aria-label="Réglages de la lettre" data-t-label="letterSettings"></div>
+          <div class="lexicon-group" id="chunk-row" role="group" aria-labelledby="chunk-label">
+            <div class="lt-head">
+              <span data-t="section" class="lt-label" id="chunk-label">Section</span>
+              <button class="lt-switch" id="elide" type="button" role="switch" aria-checked="true"><span aria-hidden="true">’</span><span class="switch-track" aria-hidden="true"></span></button>
+            </div>
+            <div class="lexicon-filters" id="chunks"></div>
+          </div>
+          <div class="lexicon-group" role="group" aria-label="Filtrer par classe grammaticale" data-t-label="filterLabel">
+            <span data-t="filter" class="lt-label">Filtrer</span>
+            <div class="lexicon-filters" id="cls"></div>
+          </div>
+        </div>
+        <div class="lexicon-results" id="lexicon-results" role="region" aria-label="Liste des mots" data-t-label="wordList">
+          <table class="word-table" aria-label="Mots du lexique" data-t-label="lexiconWords">
+            <thead id="list-head"><tr>
+              <th scope="col"><button data-t="word" type="button" class="sort" data-sort="alpha">Mot<span class="arr" aria-hidden="true"></span></button></th>
+              <th data-t="wordClass" scope="col">Classe</th>
+              <th scope="col"><button data-t="frequency" type="button" class="sort" data-sort="freq">Fréquence<span class="arr" aria-hidden="true"></span></button></th>
+            </tr></thead>
+            <tbody id="list"></tbody>
+          </table>
+          <p class="empty" id="list-empty" hidden></p>
+          <button data-t="showMore" class="btn more" id="more" type="button">Afficher plus<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="gap-menu lexicon-popover" id="lexicon-popover" popover role="dialog" aria-labelledby="lexicon-popover-title">
+        <p class="gap-title" id="lexicon-popover-title"></p>
+        <div class="lexicon-options" id="lexicon-options"></div>
+      </div>
+    </section>
+    </div>
+
+    <div class="workbench" id="section-sons" aria-label="Sonorités" tabindex="-1" hidden data-t-label="sounds">
+    <section class="stage" id="sons-stage" aria-label="Graphie choisie" tabindex="-1" data-t-label="selectedSpelling">
+      <div class="payload-deck">
+        <div class="stick-box">
+          <div class="stick" id="sons-stick" role="group" aria-label="Lettres de la graphie" data-t-label="spellingLetters"></div>
+          <div class="sons-words" id="sons-words"></div>
+        </div>
+
+        <div class="preview sons-preview">
+          <div class="readout-key" aria-hidden="true" id="sons-readout">
+            <p class="readout-name" id="sons-readout-name"></p>
+            <div class="readout-index" id="sons-readout-index"></div>
+          </div>
+          <div class="phrase-wrap">
+            <ol class="snd-samples" id="sons-samples" aria-label="Exemples" data-t-label="examples"></ol>
+            <p class="phrase sons-empty" id="sons-empty"></p>
+          </div>
+          <div class="actions">
+            <button class="btn preview-action" id="sons-redraw" type="button" title="Autres exemples (Espace)" aria-label="Autres exemples" aria-keyshortcuts="Space" data-t-title="otherExamplesKey" data-t-label="otherExamples"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg></button>
+            <button class="btn preview-action keep" id="sons-keep" type="button" title="Sauvegarder l’exemple choisi" data-t-title="saveExample"><svg class="icon" aria-hidden="true"><use href="#icon-bookmark"/></svg><span data-t="save">Sauvegarder</span></button>
+            <button class="btn preview-action" id="sons-copy" type="button" title="Copier l’exemple choisi" aria-label="Copier" data-t-title="copyExample" data-t-label="copy"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+            <button data-t="openInCompose" class="btn primary" id="sons-open" type="button" title="Continuer dans Compose avec l’exemple choisi" data-t-title="openInComposeHint">Ouvrir dans Compose</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel sons-panel" id="sons-panel" aria-labelledby="sons-title" tabindex="-1">
+      <div class="panel-head lexicon-head">
+        <div class="specimen" aria-hidden="true">
+          <div class="specimen-grid" id="sons-specimen"><span id="sons-specimen-upper">C</span><span id="sons-specimen-lower">c</span></div>
+        </div>
+        <div>
+          <h2 data-t="acronymsPanel" id="sons-title">Acronymes</h2>
+          <p data-t="soundIntro" class="meta" id="sons-meta">Des acronymes qui se prononcent comme un mot.</p>
+        </div>
+      </div>
+      <div class="lexicon-body sons-body">
+        <div class="lexicon-results" id="sons-list" role="region" aria-label="Graphies" data-t-label="spellings"></div>
+        <div class="lexicon-toolbar sons-toolbar" role="group" aria-label="Filtres des sonorités" data-t-label="soundFilters">
+          <div class="lexicon-group" role="group" aria-labelledby="sons-need-label">
+            <span data-t="mustContain" class="lt-label" id="sons-need-label">Doit contenir</span>
+            <div class="sons-need" id="sons-need"></div>
+            <button data-t="addWord" class="btn small sons-add" id="sons-add" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>Ajouter un mot</button>
+            <button data-t="atStart" class="btn small sons-start" id="sons-start" type="button" aria-pressed="false" title="Le premier mot exigé ouvre l’acronyme" data-t-title="atStartHint">Au début</button>
+          </div>
+          <div class="lexicon-group" id="sons-letters-group" role="group" aria-labelledby="sons-letters-label">
+            <span data-t="startsWith" class="lt-label" id="sons-letters-label">Commence par</span>
+            <div class="lexicon-filters" id="sons-letters"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div class="workbench" id="section-abreger" aria-label="Abrège" tabindex="-1" hidden data-t-label="shorten">
+    <section class="stage" id="abr-stage" aria-label="Acronyme choisi" tabindex="-1" data-t-label="selectedAcronym">
+      <div class="payload-deck">
+        <div class="stick-box">
+          <div class="stick" id="abr-stick" role="list" aria-label="Lettres prises dans chaque mot" data-t-label="lettersTaken"></div>
+        </div>
+
+        <div class="preview sons-preview">
+          <div class="readout-key" id="abr-readout">
+            <p class="readout-name" id="abr-readout-name"></p>
+          </div>
+          <div class="phrase-wrap">
+            <p class="phrase" id="abr-phrase"></p>
+            <p class="phrase sons-empty" id="abr-empty"></p>
+          </div>
+          <div class="actions">
+            <button class="btn preview-action keep" id="abr-keep" type="button" title="Sauvegarder l’acronyme choisi" data-t-title="saveAcronym"><svg class="icon" aria-hidden="true"><use href="#icon-bookmark"/></svg><span data-t="save">Sauvegarder</span></button>
+            <button class="btn preview-action" id="abr-copy" type="button" title="Copier l’acronyme choisi" aria-label="Copier" data-t-title="copyAcronym" data-t-label="copy"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg></button>
+            <button data-t="openInCompose" class="btn primary" id="abr-open" type="button" title="Continuer dans Compose avec cette découpe" data-t-title="openSplitHint">Ouvrir dans Compose</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel sons-panel" id="abr-panel" aria-labelledby="abr-title" tabindex="-1">
+      <div class="panel-head lexicon-head">
+        <div class="specimen" aria-hidden="true">
+          <div class="specimen-grid" id="abr-specimen"><span id="abr-specimen-upper">A</span><span id="abr-specimen-lower">a</span></div>
+        </div>
+        <div>
+          <h2 data-t="acronymsPanel" id="abr-title">Acronymes</h2>
+          <p class="meta" id="abr-meta"></p>
+        </div>
+      </div>
+      <div class="lexicon-body sons-body abr-body">
+        <div class="search-row">
+          <div class="search">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+            <input id="abr-find" type="search" aria-label="Chercher un acronyme" placeholder="Chercher un acronyme" autocomplete="off" spellcheck="false" data-t-label="searchAcronyms" data-t-placeholder="searchAcronyms">
+          </div>
+          <button class="btn mix" id="abr-mix" type="button" aria-label="Mélanger la liste" title="Mélanger la liste" data-t-title="shuffleList" data-t-label="shuffleList"><svg class="icon" aria-hidden="true"><use href="#icon-shuffle"/></svg></button>
+        </div>
+        <div class="lexicon-results" id="abr-list" role="region" aria-label="Acronymes" data-t-label="acronyms"></div>
+        <div class="lexicon-toolbar sons-toolbar" role="group" aria-label="Filtres des acronymes" data-t-label="acronymFilters">
+          <div class="lt-view">
+            <button class="btn small" id="abr-pageN" type="button" aria-haspopup="dialog" aria-controls="abr-popover" aria-expanded="false" title="Nombre d’acronymes affichés" data-t-title="acronymsShown"><span></span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          </div>
+          <div class="lexicon-group" role="group" aria-labelledby="abr-extra-label">
+            <span data-t="extraLetter" class="lt-label" id="abr-extra-label">Lettre en plus</span>
+            <div class="abr-extra" id="abr-extra">
+              <button data-t="before" class="btn small" type="button" data-side="start" aria-pressed="true" title="Accepter une lettre avant l’acronyme" data-t-title="extraBefore">Au début</button>
+              <button data-t="after" class="btn small" type="button" data-side="end" aria-pressed="true" title="Accepter une lettre après l’acronyme" data-t-title="extraAfter">À la fin</button>
+            </div>
+          </div>
+          <div class="lexicon-group" id="abr-show-group" role="group" aria-labelledby="abr-show-label">
+            <span data-t="filter" class="lt-label" id="abr-show-label">Filtrer</span>
+            <div class="lexicon-filters" id="abr-show"></div>
+          </div>
+        </div>
+      </div>
+      <div class="gap-menu lexicon-popover" id="abr-popover" popover role="dialog" aria-labelledby="abr-popover-title">
+        <p data-t="acronymsShown" class="gap-title" id="abr-popover-title">Nombre d’acronymes affichés</p>
+        <div class="lexicon-options" id="abr-options"></div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <div class="gap-menu" id="gap-menu" popover role="dialog" aria-labelledby="gap-title">
+    <p class="gap-title" id="gap-title"></p>
+    <div class="gap-options" id="gap-options"></div>
+  </div>
+
+  <dialog class="drawer" id="collection" aria-labelledby="collection-title">
+    <div class="drawer-head">
+      <div>
+        <h2 data-t="collection" id="collection-title">Collection</h2>
+        <p class="meta" id="fav-count"></p>
+      </div>
+      <button class="ico drawer-close" id="fav-close" type="button" title="Fermer" aria-label="Fermer la collection" data-t-title="close" data-t-label="closeCollection"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+    <button class="btn copy-all" id="copyAll" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span data-t="copyAll">Tout copier</span></button>
+    <div class="favs" id="favs"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+<script src="sound.js"></script>
+<script src="sound.en.js"></script>
+<script src="shorten.js"></script>
+<script src="elide.js"></script>
+</body>
+</html>

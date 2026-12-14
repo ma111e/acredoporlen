@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><pattern id="x" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M8.5 12h7M12 8.5v7" stroke="#6b5a4c" stroke-opacity=".12" stroke-width="1.2"/></pattern></defs>
+  <rect width="1200" height="630" fill="#f8f7f4"/><rect width="1200" height="630" fill="url(#x)"/>
+  <rect width="1200" height="10" fill="#ff6a2a"/>
+  <text x="92" y="268" font-family="Geist" font-weight="900" font-size="150" letter-spacing="-6" textLength="959" lengthAdjust="spacingAndGlyphs" fill="#251e19">acredoporlen</text>
+  <rect x="1055" y="238" width="30" height="30" fill="#ff6a2a"/>
+  <text x="100" y="352" font-family="Geist" font-weight="600" font-size="46" fill="#251e19">Assistant créatif douteux</text>
+  <text x="100" y="410" font-family="Geist" font-weight="400" font-size="32" fill="#6b5a4c">Explorez et trouvez des acronymes douteux.</text>
+  <text x="100" y="530" font-family="IBM Plex Mono" font-weight="500" font-size="30" fill="#251e19"><tspan fill="#a2380c" font-weight="600">A</tspan>ssistant <tspan fill="#a2380c" font-weight="600">CRÉ</tspan>atif <tspan fill="#a2380c" font-weight="600">DO</tspan>uteux <tspan fill="#a2380c" font-weight="600">PO</tspan>ur <tspan fill="#a2380c" font-weight="600">R</tspan>accourcir <tspan fill="#a2380c" font-weight="600">LE</tspan>s <tspan fill="#a2380c" font-weight="600">N</tspan>oms</text>
+</svg>
