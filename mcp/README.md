@@ -49,6 +49,17 @@ claude mcp add --scope user acredoporlen -- node "$PWD/mcp/server.mjs"
 
 Dans un autre client, la commande est `node`, avec le chemin complet de `mcp/server.mjs` comme argument.
 
+### Ajouter le skill
+
+Le [skill](../skills/acredoporlen/SKILL.md) explique à l'assistant quel outil choisir, comment écrire une phrase sur un sujet et comment lire les résultats. Il est facultatif, et s'ajoute au serveur. Dans Claude Code :
+
+```sh
+mkdir -p ~/.claude/skills/acredoporlen
+curl -fsSL -o ~/.claude/skills/acredoporlen/SKILL.md https://raw.githubusercontent.com/ma111e/acredoporlen/main/skills/acredoporlen/SKILL.md
+```
+
+Il est disponible dans la session suivante. Pour un autre client qui accepte les skills, copiez le dossier `skills/acredoporlen` dans son dossier de skills.
+
 ## Utiliser
 
 Demandez ce que vous cherchez, en donnant la langue si elle n'est pas évidente :
@@ -170,6 +181,12 @@ Dans Claude Code :
 claude mcp remove --scope user acredoporlen
 ```
 
+Si vous avez ajouté le skill, supprimez son dossier :
+
+```sh
+rm -r ~/.claude/skills/acredoporlen
+```
+
 Dans un autre client, retirez `acredoporlen` du fichier de configuration.
 
 ## Licence
@@ -226,6 +243,17 @@ claude mcp add --scope user acredoporlen -- node "$PWD/mcp/server.mjs"
 ```
 
 In another client, the command is `node`, with the full path of `mcp/server.mjs` as its argument.
+
+#### Add the skill
+
+The [skill](../skills/acredoporlen/SKILL.md) tells the assistant which tool to choose, how to write a phrase about a subject and how to read the results. It is optional, and you need the server too. In Claude Code:
+
+```sh
+mkdir -p ~/.claude/skills/acredoporlen
+curl -fsSL -o ~/.claude/skills/acredoporlen/SKILL.md https://raw.githubusercontent.com/ma111e/acredoporlen/main/skills/acredoporlen/SKILL.md
+```
+
+It is available in the next session. For another client that supports skills, copy the `skills/acredoporlen` folder to its skills folder.
 
 ### Use
 
@@ -346,6 +374,12 @@ In Claude Code:
 
 ```sh
 claude mcp remove --scope user acredoporlen
+```
+
+If you added the skill, delete its folder:
+
+```sh
+rm -r ~/.claude/skills/acredoporlen
 ```
 
 In another client, remove `acredoporlen` from the configuration file.
