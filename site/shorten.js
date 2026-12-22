@@ -131,18 +131,23 @@ const Shorten = (() => {
     return sum / core.length;
   }
 
-  function invented(found, lex) {
-    const rows = [];
+  // Les initiales du nom, sans les petits mots : SQL, SCUBA
+  const initials = tokens => tokens.map(t => t.small ? '' : t.b[0]).join('');
+
+  // Les initiales viennent toujours en premier, même imprononçables ou de deux lettres, sauf si elles sont un vrai mot
+  function invented(found, lex, tokens) {
+    const rows = [], raw = initials(tokens);
     for (const [core, f] of found) {
-      if (core.length < MIN_NEW || lex.real.has(core)) continue;
+      if (core.length < MIN_NEW || core === raw || lex.real.has(core)) continue;
       const s = score(core, lex);
       if (s == null) continue;
       // nom long, lettres au-delà de deux par mot, lettres des petits mots : moins bien classés
       const small = Math.floor(f.cost / 1000), long = f.cut.reduce((a, k) => a + Math.max(0, k - 2), 0);
       rows.push({ ...row('', core, '', f), s: s - .25 * (Math.max(0, core.length - 6) + small + long) });
     }
-    return rows.sort((a, b) => b.s - a.s || a.core.length - b.core.length || a.name.localeCompare(b.name))
+    const list = rows.sort((a, b) => b.s - a.s || a.core.length - b.core.length || a.name.localeCompare(b.name))
       .map(({ s, ...r }) => r);
+    return raw && !lex.real.has(raw) ? [row('', raw, '', { cut: tokens.map(t => t.small ? 0 : 1) }), ...list] : list;
   }
 
   // Le début d'un mot qui couvre ses k premières lettres a–z, sans couper œ ni un accent séparé
@@ -195,7 +200,26 @@ const Shorten = (() => {
     return b ? rows.filter(r => base(r.name).includes(b)) : rows;
   }
 
-  return { MAX, base, parse, status, cuts, lexicon, realWords, invented, mark, slots, search };
+  // L'acronyme que le nom peut donner mot pour mot, même imprononçable (SQL) ; null s'il est impossible ou s'il est un vrai mot
+  function named(found, lex, name) {
+    const b = base(name);
+    return found.has(b) && !lex.real.has(b) ? row('', b, '', found.get(b)) : null;
+  }
+
+  // La recherche dans les noms inventés. Un acronyme cherché en entier vient en premier, même imprononçable.
+  // Si aucun nom prononçable ne convient, les autres découpes comptent aussi, la plus régulière d'abord.
+  function searchInvented(rows, found, lex, q) {
+    const b = base(q);
+    if (!b) return rows;
+    const hits = search(rows, q), exact = named(found, lex, b);
+    if (exact) return [exact, ...hits.filter(r => r.core !== b)];
+    if (hits.length) return hits;
+    return [...found].filter(([core]) => core.includes(b) && !lex.real.has(core))
+      .sort(([x, f], [y, g]) => f.cost - g.cost || x.length - y.length || x.localeCompare(y))
+      .map(([core, f]) => row('', core, '', f));
+  }
+
+  return { MAX, base, parse, status, cuts, lexicon, realWords, initials, invented, mark, slots, search, named, searchInvented };
 })();
 globalThis.Shorten = Shorten;
 if (typeof module !== 'undefined') module.exports = Shorten;

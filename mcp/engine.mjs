@@ -209,7 +209,7 @@ function soundRows(L, phonemes, word, need, atStart) {
     tails = tails.filter(t => !t || countWords(L, t) > 0);
     return ease && tails.length ? { core, tails, ease, chunks } : null;
   };
-  const original = orig ? row(orig, found.find(r => r.core === orig)?.tails || ['']) : null;
+  const original = orig ? row(orig, [...new Set(['', ...(found.find(r => r.core === orig)?.tails || [])])]) : null;
   const rows = found.filter(r => r.core !== orig).map(r => row(r.core, r.tails.filter(t => r.core + t !== orig))).filter(Boolean);
   return { original, groups: V.rankGroups(rows, orig?.[0] || rows[0]?.core[0]) };
 }
@@ -265,22 +265,23 @@ export function shorten({ language, name, kind, contains, extra_before, extra_af
   if (status === 'empty') throw new InputError('name must contain letters from A to Z.');
   if (status === 'short') throw new InputError(`The name needs at least 2 words, not counting linking words such as ${small}. Add a word, or capitalize a linking word to make it count.`);
   if (status === 'long') throw new InputError(`The name can have 12 words at most, not counting linking words such as ${small}. Remove words.`);
-  const found = Shorten.cuts(tokens), acronyms = [], totals = {};
+  const found = Shorten.cuts(tokens), raw = Shorten.initials(tokens).toUpperCase(), acronyms = [], totals = {};
   const lists = {
     real: () => Shorten.realWords(found, L.lexicon, { start: extra_before, end: extra_after }),
-    invented: () => Shorten.invented(found, L.lexicon)
+    invented: () => Shorten.invented(found, L.lexicon, tokens)
   };
   for (const [k, list] of Object.entries(lists)) {
     if (kind !== 'all' && kind !== k) continue;
-    const rows = Shorten.search(list(), contains || '');
+    const rows = k === 'real' ? Shorten.search(list(), contains || '') : Shorten.searchInvented(list(), found, L.lexicon, contains || '');
     totals[k] = rows.length;
     for (const r of rows.slice(0, limit)) {
-      acronyms.push({ acronym: r.name, kind: k, phrase: Shorten.mark(full, tokens, r.cut).map(p => p.t).join('') });
+      acronyms.push({ acronym: r.name, kind: k, ...(r.name === raw && { initials: true }), phrase: Shorten.mark(full, tokens, r.cut).map(p => p.t).join('') });
     }
   }
   const result = { totals, acronyms };
   if (!acronyms.length) {
-    result.note = contains ? `No acronym of this name contains ${quote(contains)}.` : 'No acronym found for this name. Change or add a word.';
+    const what = kind === 'real' ? 'real word' : kind === 'invented' ? 'invented acronym' : 'acronym';
+    result.note = contains ? `No ${what} of this name contains ${quote(contains)}.` : `No ${what} found for this name. Change or add a word.`;
   }
   return result;
 }

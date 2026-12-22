@@ -72,6 +72,8 @@ To require a word, type it in **Must contain**. With "cloud", ROCKET keeps "Clou
 2. Choose an acronym in the list. **Real** means a word from the dictionary, and **Invented** a made-up name that looks like an English word.
 3. Click **Save**, or **Open in Compose** to edit the phrase.
 
+The initials of the name, such as SQL for "structured query language", are always in the list. The other acronyms shown can all be pronounced. To find one that can't, type it in **Search acronyms**.
+
 Capitalize a linking word, such as "Of", to make it count.
 
 **Extra letter** allows a letter that doesn't come from the name, before or after the acronym. It is shown in lowercase. **Open in Compose** removes it.

@@ -124,8 +124,8 @@ Trouve les acronymes d'un nom complet de 2 à 12 mots, sans compter les mots de 
 | Paramètre | Par défaut | Effet |
 |---|---|---|
 | `name` | obligatoire | Le nom complet |
-| `kind` | `all` | `real` pour les mots du dictionnaire, `invented` pour les noms inventés |
-| `contains` | aucun | Garde les acronymes qui contiennent ces lettres |
+| `kind` | `all` | `real` pour les mots du dictionnaire, `invented` pour les noms inventés et pour les initiales qui ne sont pas un mot existant, comme SNCF |
+| `contains` | aucun | Garde les acronymes qui contiennent ces lettres. Un acronyme entier est trouvé même s'il est imprononçable. |
 | `extra_before`, `extra_after` | `true` | Accepte une lettre qui ne vient pas du nom, avant ou après l'acronyme. Elle est en minuscule : `PACSe`. |
 | `limit` | 20 | Nombre d'acronymes de chaque sorte, 200 au maximum |
 
@@ -302,8 +302,8 @@ Finds the acronyms of a full name of 2 to 12 words, not counting linking words s
 | Parameter | Default | Effect |
 |---|---|---|
 | `name` | required | The full name |
-| `kind` | `all` | `real` for words from the dictionary, `invented` for made-up names |
-| `contains` | none | Keeps the acronyms that contain these letters |
+| `kind` | `all` | `real` for words from the dictionary, `invented` for made-up names and for initials that aren't a real word, such as SQL |
+| `contains` | none | Keeps the acronyms that contain these letters. A full acronym is found even if it can't be pronounced. |
 | `extra_before`, `extra_after` | `true` | Allows a letter that doesn't come from the name, before or after the acronym. It is in lowercase: `PACSe`. |
 | `limit` | 20 | Number of acronyms of each kind, 200 at most |
 

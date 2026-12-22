@@ -72,6 +72,8 @@ Pour imposer un mot, tapez-le dans **Doit contenir**. Avec "soleil", BISTRO gard
 2. Choisissez un acronyme dans la liste. **Existant** désigne un mot du dictionnaire, et **Nouveau** un nom inventé qui ressemble à un mot français.
 3. Cliquez sur **Sauvegarder**, ou sur **Ouvrir dans Compose** pour modifier la phrase.
 
+Les initiales du nom, comme SNCF pour "société nationale des chemins de fer", sont toujours dans la liste. Les autres acronymes affichés sont tous prononçables. Pour en trouver un qui ne l'est pas, tapez-le dans **Chercher un acronyme**.
+
 Mettez une majuscule à un mot de liaison pour le prendre en compte : "pacte civil De solidarité" donne PACIDES.
 
 **Lettre en plus** accepte une lettre qui ne vient pas du nom, au début ou à la fin. Elle s'affiche en minuscule, comme dans PACSOn. **Ouvrir dans Compose** la retire.

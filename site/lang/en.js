@@ -133,7 +133,6 @@ const pack = {
     tooManyWords: '12 words at most',
     noReal: q => `No real words for ${q}.`,
     noInvented: q => `No invented names for ${q}.`,
-    noAcronym: q => `No acronyms for ${q}.`,
     acronym: 'Acronym',
     type: 'Type',
     real: 'Real',

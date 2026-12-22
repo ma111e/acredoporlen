@@ -915,7 +915,8 @@ function soundResults() {
   if (!q) return { phon: '', original: null, groups: [], need };
   const phon = Voice.toPhonemes(q, PHON), orig = Voice.original(q), gen = Voice.spellings(phon);
   const same = gen.find(r => r.core === orig);
-  const original = orig ? soundRow(orig, same ? same.tails : [''], need, true) : null;
+  // l'orthographe d'origine reste telle quelle, même si nos règles la lisent autrement (ROCKET en français)
+  const original = orig ? soundRow(orig, [...new Set(['', ...(same ? same.tails : [])])], need, true) : null;
   const rows = gen.filter(r => r.core !== orig)
     .map(r => soundRow(r.core, r.tails.filter(t => r.core + t !== orig), need)).filter(Boolean);
   return { phon, original, groups: Voice.rankGroups(rows, orig?.[0] || rows[0]?.core[0]), need };
@@ -1230,27 +1231,29 @@ function renderAbr() {
   const text = S.abr.q.trim().replace(/\s+/g, ' '), tokens = Shorten.parse(text, LANG.code), status = Shorten.status(tokens);
   const found = Shorten.cuts(tokens), ok = status === 'ok';
   const groups = ok
-    ? { real: Shorten.realWords(found, abrLexicon(), S.abr), new: Shorten.invented(found, abrLexicon()) }
+    ? { real: Shorten.realWords(found, abrLexicon(), S.abr), new: Shorten.invented(found, abrLexicon(), tokens) }
     : { real: [], new: [] };
   // L'acronyme choisi reste sur la scène, même si la recherche ou le mélange le sortent de la liste
   const inShow = g => S.abr.show === 'all' || S.abr.show === g;
   const ranked = ['real', 'new'].filter(inShow).flatMap(g => groups[g]);
-  const sel = ranked.find(r => r.name === S.abr.sel) || ranked[0];
+  const chosen = S.abr.sel && (ranked.find(r => r.name === S.abr.sel)
+    || (inShow('new') && [Shorten.named(found, abrLexicon(), S.abr.sel)].find(r => r?.name === S.abr.sel)));
   // La recherche et le mélange ne changent que la liste
   const find = $('abr-find').value, any = groups.real.length + groups.new.length > 0;
   for (const g of ['real', 'new']) {
-    groups[g] = Shorten.search(groups[g], find);
+    groups[g] = g === 'new' && ok ? Shorten.searchInvented(groups[g], found, abrLexicon(), find) : Shorten.search(groups[g], find);
     if (abrMix) groups[g] = [...groups[g]].sort((a, b) => abrMixKey(a) - abrMixKey(b));
   }
   const n = { real: groups.real.length, new: groups.new.length }; n.all = n.real + n.new;
   const visible = ['real', 'new'].filter(g => inShow(g) && n[g]);
   const total = visible.reduce((t, g) => t + n[g], 0);
+  const sel = chosen || ranked[0];
   let empty = '';
   if (status === 'empty') empty = T.shortenPrompt;
   else if (status === 'short') empty = T.addWord;
   else if (status === 'long') empty = T.cutWords;
-  else if (!total && Shorten.base(find)) empty = T.noMatch(T.quote(find.trim()));
-  else if (!total) empty = (S.abr.show === 'real' ? T.noReal : S.abr.show === 'new' ? T.noInvented : T.noAcronym)(T.quote(text));
+  else if (!total && Shorten.base(find)) empty = (!n.all ? T.noMatch : S.abr.show === 'real' ? T.noReal : T.noInvented)(T.quote(find.trim()));
+  else if (!total) empty = (S.abr.show === 'real' ? T.noReal : T.noInvented)(T.quote(text));   // « Tout » a toujours les initiales
   $('abr-find').disabled = $('abr-mix').disabled = !any;
   { const t = abrMix ? T.shuffleAgain : T.shuffleList; $('abr-mix').title = t; $('abr-mix').setAttribute('aria-label', t); }
   $('abr-pageN').querySelector('span').textContent = S.abr.pageN ? num(S.abr.pageN) : T.pageAll;
@@ -1267,7 +1270,7 @@ function renderAbr() {
   keepFocus($('abr-list'), () => {
     $('abr-list').innerHTML = total
       ? `<div class="snd-thead" aria-hidden="true"><span>${T.acronym}</span><span>${T.type}</span></div>` + visible.map(g => `<div class="snd-group">
-          ${groups[g].slice(0, abrShown[g]).map(r => abrRowHtml(r, g === 'real' ? T.real : T.invented, r === sel)).join('')}
+          ${groups[g].slice(0, abrShown[g]).map(r => abrRowHtml(r, g === 'real' ? T.real : T.invented, r.name === sel?.name)).join('')}
           ${n[g] > abrShown[g] ? `<button class="btn more" type="button" data-abrmore="${g}">${g === 'real' ? T.moreReal : T.moreInvented}${icon('arrow')}</button>` : ''}
         </div>`).join('')
       : `<p class="empty">${esc(empty)}</p>`;

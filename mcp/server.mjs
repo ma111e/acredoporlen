@@ -110,8 +110,8 @@ const TOOLS = [
     input: z.strictObject({
       language,
       name: z.string().min(1).max(500).describe('The full name'),
-      kind: z.enum(['all', 'real', 'invented']).default('all').describe('"real" is a word from the dictionary. "invented" is a made-up name that looks like a word of the language'),
-      contains: z.string().trim().min(1).max(20).optional().describe('Keep the acronyms that contain these letters'),
+      kind: z.enum(['all', 'real', 'invented']).default('all').describe('"real" is a word from the dictionary. "invented" is a made-up name that looks like a word of the language, or the initials of the name when they are not a real word'),
+      contains: z.string().trim().min(1).max(20).optional().describe('Keep the acronyms that contain these letters. An acronym given in full is listed even if it can\'t be pronounced'),
       extra_before: z.boolean().default(true).describe('Allow real words with one more letter, not from the name, at the start'),
       extra_after: z.boolean().default(true).describe('Allow real words with one more letter, not from the name, at the end'),
       limit: z.int().min(1).max(200).default(20).describe('Number of acronyms to return for each kind')
@@ -121,6 +121,7 @@ const TOOLS = [
       acronyms: z.array(z.object({
         acronym: z.string().describe('A lowercase letter does not come from the name: cLEMENCe'),
         kind: z.enum(['real', 'invented']),
+        initials: z.boolean().optional().describe('The acronym is the first letter of each word, not counting linking words'),
         phrase: z.string().describe('The full name, with the letters of the acronym in capitals')
       })),
       note: z.string().optional().describe('Why nothing was found, and what to change')

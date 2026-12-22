@@ -139,7 +139,6 @@ const pack = {
     tooManyWords: '12 mots au maximum',
     noReal: q => `Aucun mot existant pour ${q}.`,
     noInvented: q => `Aucun nouveau nom pour ${q}.`,
-    noAcronym: q => `Aucun acronyme pour ${q}.`,
     acronym: 'Acronyme',
     type: 'Type',
     real: 'Existant',
