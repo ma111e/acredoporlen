@@ -9,6 +9,8 @@ Acredoporlen est un site qui aide à trouver des acronymes douteux, en français
 
 Il contient trois outils : Compose, Sonorités et Abrège. Les acronymes que vous sauvegardez restent dans votre navigateur, avec une collection par langue.
 
+Le [guide](guide/fr.md) explique chaque réglage, les raccourcis clavier et les messages.
+
 ## Compose
 
 Compose associe un mot à chaque lettre d'un nom. Les mots sont tirés au hasard, ou choisis dans un lexique filtré par classe et par fréquence.
@@ -54,6 +56,8 @@ Le code est sous licence [MIT](LICENSE). Les données françaises sont sous CC B
 Acredoporlen is a website that helps you find questionable acronyms, in French and English. It is available at [ma111e.github.io/acredoporlen](https://ma111e.github.io/acredoporlen/?lang=en).
 
 It has three tools: Compose, Sounds and Shorten. The acronyms you save stay in your browser, with one collection per language.
+
+The [guide](guide/en.md) explains each setting, the keyboard shortcuts and the messages.
 
 ### Compose
 
