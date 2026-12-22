@@ -82,7 +82,8 @@ const pack = {
     linkBeforeIs: (x, lia) => `Linking word before ${x}: ${lia || 'none'}`,
     gapLabel: (w, lia) => `Before ${w}: ${lia ? 'linking word ' + lia : 'no linking word'}`,
     gapTitle: w => `Before “${w}”`,
-    // collection
+    // menu and collection
+    menu: count => count ? `Menu, ${count}` : 'Menu',
     acronyms: (n, total) => `${total} acronym${s(n)}`,
     collection: count => `Collection, ${count}`,
     resume: 'Open this composition',
@@ -157,7 +158,10 @@ const pack = {
     compose: 'Compose',
     sounds: 'Sounds',
     collection: 'Collection',
-    settings: 'Settings',
+    guide: 'Guide',
+    guideHint: 'Open the guide on GitHub',
+    guideUrl: 'https://github.com/ma111e/acredoporlen/blob/main/guide/en.md',
+    menu: 'Menu',
     darkTheme: 'Dark theme',
     language: 'Language',
     sources: 'Sources',

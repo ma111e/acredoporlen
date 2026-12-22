@@ -27,7 +27,7 @@ const pack = window.LANG = {
     try {
       localStorage.setItem(key, JSON.stringify(next(state, read(key))));
       localStorage.setItem(LANG_KEY, JSON.stringify(other));
-      sessionStorage.setItem('acredoporlen.settings', '1');   // rouvre les réglages après le rechargement
+      sessionStorage.setItem('acredoporlen.settings', '1');   // rouvre le menu après le rechargement
     } catch { return; }
     history.replaceState(null, '', location.pathname + location.search);   // les lettres de l'adresse passeraient avant celles enregistrées
     location.reload();
@@ -38,7 +38,7 @@ if (pack.html) root.dataset.i18n = 'pending';   // page masquée jusqu'au rempla
 const preload = Object.assign(document.createElement('link'), { rel: 'preload', as: 'script', href: FILES[code].words });
 document.head.append(preload);
 
-const ATTRS = { 'data-t-title': 'title', 'data-t-label': 'aria-label', 'data-t-placeholder': 'placeholder', 'data-t-content': 'content' };
+const ATTRS = { 'data-t-title': 'title', 'data-t-label': 'aria-label', 'data-t-placeholder': 'placeholder', 'data-t-content': 'content', 'data-t-href': 'href' };
 function fill(texts) {
   for (const el of document.querySelectorAll('[data-t]')) {
     // le premier texte de l'élément : ses icônes et compteurs restent en place

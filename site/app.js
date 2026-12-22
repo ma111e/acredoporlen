@@ -515,7 +515,8 @@ function renderList() {
 }
 function renderFavs() {
   $('fav-count').textContent = T.acronyms(favs.length, num(favs.length));
-  $('fav-n').textContent = favs.length || '';
+  $('fav-n').textContent = $('menu-n').textContent = favs.length || '';
+  $('settings-toggle').setAttribute('aria-label', T.menu(favs.length ? $('fav-count').textContent : ''));
   $('fav-open').setAttribute('aria-label', T.collection($('fav-count').textContent));
   $('copyAll').hidden = !favs.length;
   $('favs').innerHTML = favs.length ? favs.map((f, i) => `
@@ -637,7 +638,7 @@ function flash(btn, label) {
   was.timer = setTimeout(() => { use.setAttribute('href', was.href); if (span) span.textContent = was.text; btn.classList.remove('done'); }, 1400);
 }
 function bumpCount() {
-  const n = $('fav-n'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
+  const n = $('menu-n'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
 }
 $('keep').onclick = () => {
   const t = asText(parts());
@@ -646,13 +647,14 @@ $('keep').onclick = () => {
 };
 $('copy').onclick = () => copy(asText(parts()), $('copy'));
 $('copyAll').onclick = () => copy(favs.map(f => f.t).join('\n'), $('copyAll'));
-// La collection s'ouvre dans un tiroir, depuis le compteur de l'en-tête
+// La collection s'ouvre dans un tiroir, depuis le menu
 const drawer = $('collection');
 function showFavs(open) {
   if (open && !drawer.open) drawer.showModal();
   if (!open && drawer.open) drawer.close();
 }
-$('fav-open').onclick = () => showFavs(true);
+$('fav-open').onclick = () => { settings.hidePopover(); showFavs(true); };
+$('guide-link').onclick = () => settings.hidePopover();
 $('fav-close').onclick = () => showFavs(false);
 drawer.addEventListener('click', e => { if (e.target === drawer) showFavs(false); });   // clic sur le fond
 const FREQ_ENDS = [T.frequencyFrom, T.frequencyTo];
@@ -722,7 +724,7 @@ settings.addEventListener('toggle', positionSettings);
 $('settings-sources').addEventListener('toggle', positionSettings);
 window.addEventListener('resize', positionSettings);
 window.addEventListener('scroll', positionSettings, { passive: true });
-// Langue : la page se recharge avec les mots de l'autre langue, puis rouvre les réglages sur le bouton choisi
+// Langue : la page se recharge avec les mots de l'autre langue, puis rouvre le menu sur le bouton choisi
 for (const b of $('settings-lang').querySelectorAll('[data-lang]')) {
   const on = b.dataset.lang === LANG.code;
   b.setAttribute('aria-pressed', on);

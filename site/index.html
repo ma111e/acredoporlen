@@ -41,7 +41,8 @@
     <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v5h-5M20 12a8 8 0 0 1-14 5.3M4 20v-5h5"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M9 5.2 9.8 2h4.4l.8 3.2 1.1.7 3.2-.9 2.2 3.8-2.4 2.3v1.8l2.4 2.3-2.2 3.8-3.2-.9-1.1.7-.8 3.2H9.8L9 18.8l-1.1-.7-3.2.9-2.2-3.8 2.4-2.3v-1.8L2.5 8.8 4.7 5l3.2.9z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   </svg>
@@ -72,10 +73,12 @@
         <a data-t="sounds" href="#section-sons" data-view="sons">Sonorités</a>
         <a data-t="shorten" href="#section-abreger" data-view="abreger">Abrège</a>
       </nav>
-      <button class="btn collection-open" id="fav-open" type="button" aria-haspopup="dialog" aria-controls="collection"><svg class="icon" aria-hidden="true"><use href="#icon-bookmark"/></svg><span data-t="collection" class="collection-label">Collection</span><span class="count" id="fav-n"></span></button>
-      <button class="settings-toggle" id="settings-toggle" type="button" popovertarget="settings" aria-haspopup="dialog" aria-controls="settings" aria-expanded="false" aria-label="Réglages" title="Réglages" data-t-title="settings" data-t-label="settings"><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg></button>
-      <div class="gap-menu settings" id="settings" popover role="dialog" aria-label="Réglages" data-t-label="settings">
-        <button data-t="darkTheme" class="settings-row theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false" autofocus>Thème sombre<span class="switch-track" aria-hidden="true"></span></button>
+      <button class="settings-toggle" id="settings-toggle" type="button" popovertarget="settings" aria-haspopup="dialog" aria-controls="settings" aria-expanded="false" aria-label="Menu" title="Menu" data-t-title="menu" data-t-label="menu"><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg><span class="count" id="menu-n" aria-hidden="true"></span></button>
+      <div class="gap-menu settings" id="settings" popover role="dialog" aria-label="Menu" data-t-label="menu">
+        <button class="settings-row" id="fav-open" type="button" aria-haspopup="dialog" aria-controls="collection" autofocus><span data-t="collection">Collection</span><span class="count" id="fav-n"></span></button>
+        <a class="settings-row" id="guide-link" href="https://github.com/ma111e/acredoporlen/blob/main/guide/fr.md" target="_blank" rel="noopener" title="Ouvrir le guide sur GitHub" data-t-href="guideUrl" data-t-title="guideHint"><span data-t="guide">Guide</span><svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+        <hr>
+        <button data-t="darkTheme" class="settings-row theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false">Thème sombre<span class="switch-track" aria-hidden="true"></span></button>
         <div class="settings-row settings-lang" id="settings-lang" role="group" aria-labelledby="lang-label">
           <span data-t="language" id="lang-label">Langue</span>
           <div class="lang-options">

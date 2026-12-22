@@ -88,7 +88,8 @@ const pack = {
     linkBeforeIs: (x, lia) => `Liaison avant ${x}${NB}: ${lia || 'aucune'}`,
     gapLabel: (w, lia) => `Avant ${w}${NB}: ${lia ? 'liaison ' + lia : 'aucune liaison'}`,
     gapTitle: w => `Avant «${NB}${w}${NB}»`,
-    // collection
+    // menu et collection
+    menu: count => count ? `Menu, ${count}` : 'Menu',
     acronyms: (n, total) => `${total} acronyme${s(n)}`,
     collection: count => `Collection, ${count}`,
     resume: 'Reprendre cette composition',

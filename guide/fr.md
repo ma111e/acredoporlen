@@ -78,7 +78,7 @@ Mettez une majuscule à un mot de liaison pour le prendre en compte : "pacte civ
 
 ## Collection
 
-La collection contient les acronymes sauvegardés dans les trois outils. Le français et l'anglais ont chacun la leur.
+La collection contient les acronymes sauvegardés dans les trois outils. Le français et l'anglais ont chacun la leur. Pour l'ouvrir, cliquez sur le bouton du menu en haut à droite de la page, puis sur **Collection**. Le nombre d'acronymes sauvegardés s'affiche sur le bouton.
 
 - Cliquez sur un acronyme pour le rouvrir dans Compose.
 - Cliquez sur **Tout copier** pour copier toute la collection, avec un acronyme par ligne.
@@ -87,7 +87,7 @@ La collection contient les acronymes sauvegardés dans les trois outils. Le fran
 
 ## Langue et thème
 
-Cliquez sur l'engrenage en haut de la page pour changer de langue ou activer le thème sombre. Les mots et les prononciations changent avec la langue.
+Ouvrez le menu en haut à droite de la page pour changer de langue ou activer le thème sombre. Les mots et les prononciations changent avec la langue.
 
 ## Raccourcis clavier
 

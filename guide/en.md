@@ -78,7 +78,7 @@ Capitalize a linking word, such as "Of", to make it count.
 
 ## Collection
 
-The collection holds the acronyms you saved in the three tools. French and English each have their own.
+The collection holds the acronyms you saved in the three tools. French and English each have their own. To open it, click the menu button at the top right of the page, then **Collection**. The button shows how many acronyms you saved.
 
 - Click an acronym to reopen it in Compose.
 - Click **Copy all** to copy the whole collection, with one acronym per line.
@@ -87,7 +87,7 @@ The collection holds the acronyms you saved in the three tools. French and Engli
 
 ## Language and theme
 
-Click the gear at the top of the page to change the language or turn on the dark theme. The words and pronunciations change with the language.
+Open the menu at the top right of the page to change the language or turn on the dark theme. The words and pronunciations change with the language.
 
 ## Keyboard shortcuts
 
