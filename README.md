@@ -1,42 +1,47 @@
-# Acredoporlen (english below)
-**Disponible sur [ma111e.github.io/acredoporlen](https://ma111e.github.io/acredoporlen/?lang=fr)**
+# Acredoporlen
 
 [![Publier sur GitHub Pages](https://github.com/ma111e/acredoporlen/actions/workflows/pages.yml/badge.svg)](https://github.com/ma111e/acredoporlen/actions/workflows/pages.yml)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Acredoporlen permet d’explorer et de trouver des acronymes douteux en français et en anglais.
+[English version below](#english)
 
-Il présente 3 outils :
+Acredoporlen est un site qui aide à trouver des acronymes douteux, en français et en anglais. Il est disponible sur [ma111e.github.io/acredoporlen](https://ma111e.github.io/acredoporlen/?lang=fr).
 
-- **Compose** : un mot par lettre du nom, tiré au hasard ou choisi dans un lexique filtré par classe et par fréquence. Il est possible de grouper des lettres en même mot; par exemple, `A CRE DO` peut donner `Assistant CREatif DOuteux`
-- **Sonorités** : des acronymes qui sonne comme un mot donné; par exemple "PACS" pour "PAX". Il est  également possible d'indiquer des mots à intégrer obligatoirement dans l'acronyme final.
-- **Abrège** : les acronymes d’un nom complet, comme PACS pour "PActe Civil de Solidarité".
-- **Élisions** : En français, il est possible de prendre en compte les élisions ; par exemple DO autorise alors D'O..., LE inclus L'E... .
+Il contient trois outils : Compose, Sonorités et Abrège. Les acronymes que vous sauvegardez restent dans votre navigateur, avec une collection par langue.
 
-## Captures d’écran
+## Compose
 
-### Compose
+Compose associe un mot à chaque lettre d'un nom. Les mots sont tirés au hasard, ou choisis dans un lexique filtré par classe et par fréquence.
 
-![Compose : ACREDOPORLEN, le segment DO choisi et les mots élidés de la section D’O dans le lexique](media/screenshots/composer.png)
+Séparez les lettres par des espaces pour les grouper : `A CRE DO` peut donner "Assistant CRÉatif DOuteux". Un nom peut avoir 12 groupes au maximum.
 
-### Sonorités
+En français, le lexique propose aussi des mots élidés pour les groupes qui commencent par D ou L : "D'Outils" pour `DO`, "L'Ennui" pour `LE`.
 
-![Sonorités : les graphies de « bistro » et des phrases pour BISTRO](media/screenshots/sonorites.png)
+![Compose : ACREDOPORLEN, le segment DO choisi et les mots élidés de la section D'O dans le lexique](media/screenshots/composer.png)
 
-### Abrège
+## Sonorités
 
-![Abrège : PACS tiré de « pacte civil de solidarité », avec la liste des acronymes](media/screenshots/abreger.png)
+Sonorités trouve des acronymes de 12 lettres au maximum qui se prononcent comme un mot donné, par exemple BISTRAU pour "bistro". Vous pouvez indiquer jusqu'à 6 mots que l'acronyme doit contenir.
 
-## Régénérer les données
+![Sonorités : les graphies de "bistro" et des phrases pour BISTRO](media/screenshots/sonorites.png)
 
-Les sources ne sont pas dans le dépôt ; les fichiers `.tsv` et le dossier `data/` sont ignorés par git.
+## Abrège
 
-| Fichier | Source | Commande |
-|---|---|---|
-| `site/words.js` | [Grammalecte 7.7](https://grammalecte.net/) (`lexique-grammalecte-fr-v7.7.txt`) et [Lexique 3.83](https://www.lexique.org/) (`Lexique383.tsv`) | `python -I tools/build_words.py lexique-grammalecte-fr-v7.7.txt Lexique383.tsv site/words.js` |
-| `site/phon.js` | Lexique 3.83 | `python -I tools/build_phon.py Lexique383.tsv site/phon.js` |
-| `site/words.en.js` | [Open English WordNet 2025](https://en-word.net/downloads) (`english-wordnet-2025.zip`, format WNDB) et [wordfreq 3.1.1](https://pypi.org/project/wordfreq/3.1.1/#files) (`.whl`, lu comme une archive) | `uv run --no-project --with msgpack python -I tools/build_words_en.py english-wordnet-2025.zip wordfreq-3.1.1-py3-none-any.whl site/words.en.js` |
-| `site/phon.en.js` | [CMUdict](https://github.com/cmusphinx/cmudict) (`cmudict.dict`) | `python -I tools/build_phon_en.py cmudict.dict site/phon.en.js` |
+Abrège trouve les acronymes d'un nom complet, par exemple PACS pour "pacte civil de solidarité". Le nom doit avoir de 2 à 12 mots, sans compter les mots de liaison comme "de". Mettez une majuscule à un mot de liaison pour le prendre en compte.
+
+![Abrège : PACS tiré de "pacte civil de solidarité", avec la liste des acronymes](media/screenshots/abreger.png)
+
+## Lancer le site en local
+
+Il faut Python 3. Depuis la racine du dépôt :
+
+```sh
+python3 serve.py
+```
+
+Ouvrez ensuite <http://127.0.0.1:8765>. Pour utiliser un autre port, ajoutez-le à la commande : `python3 serve.py 9000`.
+
+Les dictionnaires sont déjà dans `site/`. Pour les régénérer, voir [tools/README.md](tools/README.md).
 
 ## Licence
 
@@ -46,41 +51,43 @@ Le code est sous licence [MIT](LICENSE). Les données françaises sont sous CC B
 
 ## English
 
-Acredoporlen lets you explore and find questionable acronyms in French and English.
+Acredoporlen is a website that helps you find questionable acronyms, in French and English. It is available at [ma111e.github.io/acredoporlen](https://ma111e.github.io/acredoporlen/?lang=en).
 
-**Available on [ma111e.github.io/acredoporlen](https://ma111e.github.io/acredoporlen/?lang=en)**
+It has three tools: Compose, Sounds and Shorten. The acronyms you save stay in your browser, with one collection per language.
 
-It has 3 tools:
+### Compose
 
-- **Compose**: one word per letter of the name, drawn at random or picked from a lexicon filtered by word type and frequency. You can group letters into one word: `A CRE DO` can give `Atmosphere CREdibly DOorknob`.
-- **Sounds**: acronyms that sound like a given word; for example "PACS" for "PAX". You can also give words that the acronym must contain.
-- **Shorten**: the acronyms of a full name, like SCUBA for "Self Contained Underwater Breathing Apparatus".
-- **Elisions**: in French, elided words can count too: DO also allows D’O…, and LE allows L’E….
+Compose matches a word to each letter of a name. The words are drawn at random, or picked from a lexicon filtered by word type and frequency.
 
-### Screenshots
+Separate the letters with spaces to group them: `A CRE DO` can give "Atmosphere CREdibly DOorknob". A name can have up to 12 groups.
 
-#### Compose
+In French, the lexicon also offers elided words for groups that start with D or L: "D'Outils" for `DO`, "L'Ennui" for `LE`.
 
 ![Compose: A CRE DO PO R LE N as "Atmosphere CREdibly DOorknob POlitely Relevant LExicon Notify"](media/screenshots/en/compose.png)
 
-#### Sounds
+### Sounds
+
+Sounds finds acronyms of up to 12 letters that sound like a given word, such as PACS for "pax". You can enter up to 6 words that the acronym must contain.
 
 ![Sounds: spellings of "rocket" and phrases for ROCKET](media/screenshots/en/sounds.png)
 
-#### Shorten
+### Shorten
+
+Shorten finds the acronyms of a full name, such as SCUBA for "self contained underwater breathing apparatus". The name must have 2 to 12 words, not counting linking words such as "of". Capitalize a linking word to make it count.
 
 ![Shorten: SCUBA from "self contained underwater breathing apparatus", with the list of acronyms](media/screenshots/en/shorten.png)
 
-### Rebuilding the data
+### Run the site locally
 
-The sources aren’t in the repository; `.tsv` files and the `data/` folder are ignored by git.
+You need Python 3. From the repository root:
 
-| File | Source | Command |
-|---|---|---|
-| `site/words.js` | [Grammalecte 7.7](https://grammalecte.net/) (`lexique-grammalecte-fr-v7.7.txt`) and [Lexique 3.83](https://www.lexique.org/) (`Lexique383.tsv`) | `python -I tools/build_words.py lexique-grammalecte-fr-v7.7.txt Lexique383.tsv site/words.js` |
-| `site/phon.js` | Lexique 3.83 | `python -I tools/build_phon.py Lexique383.tsv site/phon.js` |
-| `site/words.en.js` | [Open English WordNet 2025](https://en-word.net/downloads) (`english-wordnet-2025.zip`, WNDB format) and [wordfreq 3.1.1](https://pypi.org/project/wordfreq/3.1.1/#files) (`.whl`, read as an archive) | `uv run --no-project --with msgpack python -I tools/build_words_en.py english-wordnet-2025.zip wordfreq-3.1.1-py3-none-any.whl site/words.en.js` |
-| `site/phon.en.js` | [CMUdict](https://github.com/cmusphinx/cmudict) (`cmudict.dict`) | `python -I tools/build_phon_en.py cmudict.dict site/phon.en.js` |
+```sh
+python3 serve.py
+```
+
+Then open <http://127.0.0.1:8765>. To use another port, add it to the command: `python3 serve.py 9000`.
+
+The dictionaries are already in `site/`. To rebuild them, see [tools/README.md](tools/README.md#english).
 
 ### License
 
