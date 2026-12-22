@@ -137,7 +137,6 @@ const pack = {
     addWord: `Ajoutez un mot${NB}: il en faut au moins deux, sans compter les petits mots (e.g. de).`,
     cutWords: `Raccourcissez le nom${NB}: 12 mots au maximum, sans compter les petits mots (e.g. de).`,
     tooManyWords: '12 mots au maximum',
-    capitalKeeps: 'Mettre une majuscule à un mot de liaison permet de le prendre en compte',
     noReal: q => `Aucun mot existant pour ${q}.`,
     noInvented: q => `Aucun nouveau nom pour ${q}.`,
     noAcronym: q => `Aucun acronyme pour ${q}.`,

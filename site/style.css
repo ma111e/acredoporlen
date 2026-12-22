@@ -207,6 +207,8 @@ h2 { font: 850 clamp(2.15rem, 3.8vw, 2.8rem)/.97 var(--text); letter-spacing: -.
 
 .name-field {
   --name-error: light-dark(#a32b20, #ff9a8b);
+  --name-pad: 13px;
+  container-type: inline-size;   /* l’aide de Compose se règle sur la largeur du champ */
   display: flex;
   min-width: 0;
   flex: 0 1 380px;
@@ -228,7 +230,7 @@ h2 { font: 850 clamp(2.15rem, 3.8vw, 2.8rem)/.97 var(--text); letter-spacing: -.
   display: block;
   min-height: 36px;   /* même hauteur que le bouton Menu */
   max-height: calc(5lh + 17px);
-  padding: 7px 13px 8px;
+  padding: 7px var(--name-pad) 8px;
   overflow-y: auto;
   border-radius: 4px;
   color: var(--accent-strong);
@@ -242,6 +244,8 @@ h2 { font: 850 clamp(2.15rem, 3.8vw, 2.8rem)/.97 var(--text); letter-spacing: -.
 }
 .name-field textarea::placeholder { overflow: hidden; color: var(--muted); opacity: 1; text-overflow: ellipsis; text-transform: none; letter-spacing: 0; white-space: nowrap; }   /* l’aide reste sur une ligne : le champ vide ne grandit pas */
 :is(#name, #sons-q, #abr-q)::placeholder { font: italic 400 .65rem/18px var(--text); }   /* l’aide, dans le champ vide */
+/* La plus longue aide, en français, fait 28 fois sa taille de caractère : elle rétrécit juste assez pour tenir dans un champ étroit. */
+#name:lang(fr)::placeholder { font-size: min(.65rem, (100cqi - 2 * var(--name-pad) - 2px) / 28.3); }
 .name-field textarea:placeholder-shown { padding-block: 8.5px 6.5px; }   /* l’aide, plus petite que le texte, centrée en hauteur */
 .name-field textarea[aria-invalid="true"] { border-color: var(--name-error); color: var(--name-error); }
 .name-hint {
@@ -613,7 +617,7 @@ select option { background: var(--surface); color: var(--ink); }
 }
 
 @media (max-width: 530px) {
-  .name-field textarea { padding-inline: 9px; }
+  .name-field { --name-pad: 9px; }
   .payload-deck { gap: 10px; padding: 9px 9px 22px; }
   .pick {
     --letter-cap: 1.5rem;
@@ -1187,9 +1191,6 @@ a.settings-row:is(:hover, :focus-visible) { color: var(--accent-strong); }
      et quand le texte passe à la ligne, le champ garde le même écart avec les bords de l’en-tête. */
   .name-field { position: relative; margin-block: 18px; }   /* 18 + 36 + 18 ; l’aide pend dans la marge du bas */
   .name-field .name-hint { position: absolute; top: calc(100% + 3px); right: 0; left: 0; }
-  /* Abréger : l’aide est toujours là, sous le champ ; elle reste dans l’en-tête, qui grandit si besoin. */
-  .abr-field .name-hint { position: static; }
-  .abr-field { margin-block: 11px; }   /* 11 + 36 + 2 + 12 (l’aide) + 11 */
 }
 
 /* ---- Sonorités : la graphie choisie sur l’établi, la liste des graphies dans le panneau ---- */
@@ -1344,7 +1345,6 @@ a.settings-row:is(:hover, :focus-visible) { color: var(--accent-strong); }
 
 /* ---- Abréger : la mise en page de Sonorités, avec des touches qui ne s’enfoncent pas ---- */
 .abr-field textarea { letter-spacing: 0; text-transform: none; }
-.abr-field .name-hint { white-space: normal; }   /* l’aide d’Abréger passe à la ligne plutôt que d’être coupée */
 .abr-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 #abr-stick .pick { cursor: default; }
 #abr-stick .pick:hover .wd { text-decoration: none; }

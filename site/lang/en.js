@@ -131,7 +131,6 @@ const pack = {
     addWord: 'Add a word: you need at least two, not counting small words (e.g. of).',
     cutWords: 'Shorten the name: 12 words at most, not counting small words (e.g. of).',
     tooManyWords: '12 words at most',
-    capitalKeeps: 'Capitalizing a linking word makes it count',
     noReal: q => `No real words for ${q}.`,
     noInvented: q => `No invented names for ${q}.`,
     noAcronym: q => `No acronyms for ${q}.`,

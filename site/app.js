@@ -1255,8 +1255,8 @@ function renderAbr() {
   { const t = abrMix ? T.shuffleAgain : T.shuffleList; $('abr-mix').title = t; $('abr-mix').setAttribute('aria-label', t); }
   $('abr-pageN').querySelector('span').textContent = S.abr.pageN ? num(S.abr.pageN) : T.pageAll;
   $('abr-pageN').setAttribute('aria-label', S.abr.pageN ? T.show(T.acronyms(S.abr.pageN, num(S.abr.pageN))) : T.showAllAcronyms);
-  // Sous le champ : l'erreur, sinon comment garder un petit mot (lu une fois, pas à chaque frappe)
-  { const hint = status === 'long' ? T.tooManyWords : T.capitalKeeps; if ($('abr-hint').textContent !== hint) $('abr-hint').textContent = hint; }
+  // Sous le champ : seulement l'erreur (lue une fois, pas à chaque frappe)
+  { const hint = status === 'long' ? T.tooManyWords : ''; if ($('abr-hint').textContent !== hint) $('abr-hint').textContent = hint; }
   if (status === 'long') $('abr-q').setAttribute('aria-invalid', 'true'); else $('abr-q').removeAttribute('aria-invalid');
   $('abr-meta').textContent = ok ? T.acronyms(total, num(total)) : T.shortenIntro;
   for (const b of $('abr-extra').children) b.setAttribute('aria-pressed', !!S.abr[b.dataset.side]);
