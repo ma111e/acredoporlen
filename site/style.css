@@ -209,11 +209,11 @@ h2 { font: 850 clamp(2.15rem, 3.8vw, 2.8rem)/.97 var(--text); letter-spacing: -.
   --name-error: light-dark(#a32b20, #ff9a8b);
   --name-pad: 13px;
   container-type: inline-size;   /* l’aide de Compose se règle sur la largeur du champ */
+  position: relative;
   display: flex;
   min-width: 0;
   flex: 0 1 380px;
   flex-direction: column;
-  gap: 2px;
   margin-right: auto;
 }
 .field label { color: var(--muted); font-size: .8125rem; font-weight: 650; }
@@ -242,13 +242,19 @@ h2 { font: 850 clamp(2.15rem, 3.8vw, 2.8rem)/.97 var(--text); letter-spacing: -.
   field-sizing: content;
   scrollbar-width: thin;
 }
+.name-field textarea:focus-visible { outline-offset: 0; }   /* le contour ne couvre pas .name-hint */
 .name-field textarea::placeholder { overflow: hidden; color: var(--muted); opacity: 1; text-overflow: ellipsis; text-transform: none; letter-spacing: 0; white-space: nowrap; }   /* l’aide reste sur une ligne : le champ vide ne grandit pas */
 :is(#name, #sons-q, #abr-q)::placeholder { font: italic 400 .65rem/18px var(--text); }   /* l’aide, dans le champ vide */
 /* La plus longue aide, en français, fait 28 fois sa taille de caractère : elle rétrécit juste assez pour tenir dans un champ étroit. */
 #name:lang(fr)::placeholder { font-size: min(.65rem, (100cqi - 2 * var(--name-pad) - 2px) / 28.3); }
 .name-field textarea:placeholder-shown { padding-block: 8.5px 6.5px; }   /* l’aide, plus petite que le texte, centrée en hauteur */
 .name-field textarea[aria-invalid="true"] { border-color: var(--name-error); color: var(--name-error); }
+/* Prononciation ou erreur : elle pend sous le champ, dans sa marge, sans jamais le décaler. */
 .name-hint {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  left: 0;
   overflow: hidden;
   color: var(--muted);
   font-size: .625rem;
@@ -766,7 +772,7 @@ select option { background: var(--surface); color: var(--ink); }
 @media (max-width: 960px) {
   .header-inner:where(:has(.name-field:not([hidden]))) { flex-wrap: wrap; gap: 0 10px; padding-top: 10px; }
   .header-inner:where(:has(.name-field:not([hidden]))) .identity { margin-right: 6px; }
-  .header-inner .name-field { flex: 1 1 calc(100% - 280px); margin-right: 0; }
+  .header-inner .name-field { flex: 1 1 calc(100% - 280px); margin-block: 6px; margin-right: 0; }   /* la place de .name-hint, égale en haut pour rester centré avec la marque */
   .header-inner:where(:has(.name-field:not([hidden]))) .navigation { margin-right: auto; }
 }
 @media (max-width: 700px) {
@@ -775,7 +781,7 @@ select option { background: var(--surface); color: var(--ink); }
 @media (max-width: 640px) {
   .header-inner { flex-wrap: wrap; gap: 0 8px; padding-top: 10px; }
   .header-inner .identity { flex-basis: 100%; }
-  .header-inner .name-field { flex-basis: 100%; margin-top: 6px; }
+  .header-inner .name-field { flex-basis: 100%; }
   .wordmark { font-size: 1.7rem; }
   .header-inner .navigation { gap: 22px; margin-inline: 0 auto; }
   .drawer { padding-inline: 16px; }
@@ -1185,12 +1191,12 @@ a.settings-row:is(:hover, :focus-visible) { color: var(--accent-strong); }
 }
 @media (max-width: 1023px) and (min-width: 961px) { .sheet-open .preview { right: 32px; left: 32px; } }
 
-/* En-tête sur une ligne : le champ est centré avec le reste, l’aide pend juste dessous sans le décaler. */
+/* En-tête sur une ligne : le champ est centré avec le reste. */
 @media (min-width: 961px) {
   /* Les marges égalent l’espace autour du champ d’une ligne (72px d’en-tête) : rien ne bouge au repos,
      et quand le texte passe à la ligne, le champ garde le même écart avec les bords de l’en-tête. */
-  .name-field { position: relative; margin-block: 18px; }   /* 18 + 36 + 18 ; l’aide pend dans la marge du bas */
-  .name-field .name-hint { position: absolute; top: calc(100% + 3px); right: 0; left: 0; }
+  .name-field { margin-block: 18px; }   /* 18 + 36 + 18 */
+  .name-hint { top: calc(100% + 3px); }
 }
 
 /* ---- Sonorités : la graphie choisie sur l’établi, la liste des graphies dans le panneau ---- */
