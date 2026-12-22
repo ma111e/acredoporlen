@@ -1,9 +1,36 @@
 {
   "name": "acredoporlen",
+  "version": "1.0.0",
   "private": true,
   "description": "Acredoporlen, Assistant Créatif Douteux Pour Raccourcir Les Noms",
   "license": "MIT",
+  "repository": "github:ma111e/acredoporlen",
+  "bin": {
+    "acredoporlen-mcp": "mcp/server.mjs"
+  },
+  "files": [
+    "NOTICE.md",
+    "mcp/",
+    "site/LICENSES-en.txt",
+    "site/elide.js",
+    "site/lang/",
+    "site/phon.en.js",
+    "site/phon.js",
+    "site/shorten.js",
+    "site/sound.en.js",
+    "site/sound.js",
+    "site/words.en.js",
+    "site/words.js"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "serve": "python3 serve.py 8765"
+    "serve": "python3 serve.py 8765",
+    "mcp": "node mcp/server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "^4.2.0"
   }
 }

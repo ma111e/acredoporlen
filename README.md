@@ -33,6 +33,16 @@ Abrège trouve les acronymes d'un nom complet, par exemple PACS pour "pacte civi
 
 ![Abrège : PACS tiré de "pacte civil de solidarité", avec la liste des acronymes](media/screenshots/abreger.png)
 
+## Utiliser avec un assistant
+
+Un serveur MCP donne les outils d'Acredoporlen à un assistant comme Claude. Dans Claude Code :
+
+```sh
+claude mcp add --scope user acredoporlen -- npx -y --allow-git=root github:ma111e/acredoporlen
+```
+
+Pour les autres clients et la liste des outils, voir [mcp/README.md](mcp/README.md).
+
 ## Lancer le site en local
 
 Il faut Python 3. Depuis la racine du dépôt :
@@ -80,6 +90,16 @@ Sounds finds acronyms of up to 12 letters that sound like a given word, such as 
 Shorten finds the acronyms of a full name, such as SCUBA for "self contained underwater breathing apparatus". The name must have 2 to 12 words, not counting linking words such as "of". Capitalize a linking word to make it count.
 
 ![Shorten: SCUBA from "self contained underwater breathing apparatus", with the list of acronyms](media/screenshots/en/shorten.png)
+
+### Use with an assistant
+
+An MCP server gives the Acredoporlen tools to an assistant such as Claude. In Claude Code:
+
+```sh
+claude mcp add --scope user acredoporlen -- npx -y --allow-git=root github:ma111e/acredoporlen
+```
+
+For other clients and the list of tools, see [mcp/README.md](mcp/README.md#english).
 
 ### Run the site locally
 
